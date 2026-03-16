@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>钓鱼攻略 - 渔乐圈</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .guide-hero {
+      background: linear-gradient(rgba(244, 114, 182, 0.85), rgba(236, 72, 153, 0.9)),
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%234fd1c5" fill-opacity="0.3" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .category-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .category-tab {
+      padding: 10px 20px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    
+    .category-tab:hover,
+    .category-tab.active {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+    
+    .guide-detail {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      margin-top: 30px;
+    }
+    
+    .guide-detail h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+    
+    .guide-meta {
+      display: flex;
+      gap: 20px;
+      color: var(--text-light);
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .guide-content h2 {
+      color: var(--primary-color);
+      margin: 30px 0 15px;
+      font-size: 1.5rem;
+    }
+    
+    .guide-content h3 {
+      color: var(--text-dark);
+      margin: 20px 0 10px;
+      font-size: 1.2rem;
+    }
+    
+    .guide-content p {
+      color: var(--text-medium);
+      margin-bottom: 15px;
+      line-height: 1.8;
+    }
+    
+    .guide-content ul {
+      margin-bottom: 15px;
+      padding-left: 25px;
+    }
+    
+    .guide-content li {
+      color: var(--text-medium);
+      margin-bottom: 8px;
+    }
+    
+    .tip-box {
+      background: var(--bg-light);
+      border-left: 4px solid var(--accent-color);
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    
+    .tip-box strong {
+      color: var(--accent-color);
+    }
+    
+    .warning-box {
+      background: #fffaf0;
+      border-left: 4px solid var(--secondary-color);
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    
+    .warning-box strong {
+      color: var(--secondary-color);
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🎣</span>
+        <span>渔乐圈</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="guides.html" class="active">钓鱼攻略</a></li>
+        <li><a href="events.html">活动报名</a></li>
+        <li><a href="gear.html">装备推荐</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-primary btn-small">登录 / 注册</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <section class="hero guide-hero">
+    <div class="container">
+      <h1>墨尔本钓鱼攻略</h1>
+      <p>从维州法规到本地钓点，这里有用的一切墨尔本钓鱼知识</p>
+    </div>
+  </section>
+
+  <!-- 攻略分类 -->
+  <section class="section">
+    <div class="container">
+      <div class="category-tabs">
+        <button class="category-tab active" data-category="all">全部攻略</button>
+        <button class="category-tab" data-category="license">许可证</button>
+        <button class="category-tab" data-category="bay">海湾钓点</button>
+        <button class="category-tab" data-category="freshwater">淡水钓</button>
+        <button class="category-tab" data-category="seafishing">海钓专栏</button>
+        <button class="category-tab" data-category="seasonal">季节指南</button>
+      </div>
+      
+      <!-- 攻略列表 -->
+      <div class="card-grid" id="guidesList">
+        <article class="card guide-card" data-category="beginner">
+          <div class="card-image">🌸</div>
+          <div class="card-content">
+            <span class="card-tag">新手入门</span>
+            <h3>春季钓鱼完全指南</h3>
+            <p>春天是钓鱼的黄金季节，本文详细介绍春季钓鱼的技巧、饵料选择和最佳时间段。从气温变化对鱼情的影响，到不同水域的选位技巧，全面解析春季钓鱼要点...</p>
+            <div class="card-meta">
+              <span>👁 2,345 阅读</span>
+              <span>❤️ 189 收藏</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>👤 AussieAngler</span>
+            <button class="btn btn-primary btn-small" onclick="showGuideDetail('license')">阅读全文</button>
+          </div>
+        </article>
+        
+        <article class="card guide-card" data-category="technique">
+          <div class="card-image">🎯</div>
+          <div class="card-content">
+            <span class="card-tag">海湾钓点</span>
+            <h3>Port Phillip Bay钓鱼全攻略</h3>
+            <p>墨尔本最受欢迎的海钓胜地，Snapper、Flathead、Squid等你来钓，详解各区域钓点和最佳季节...</p>
+            <div class="card-meta">
+              <span>👁 1,892 阅读</span>
+              <span>❤️ 156 收藏</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>👤 湾区钓手</span>
+            <button class="btn btn-primary btn-small" onclick="showGuideDetail('portphillip')">阅读全文</button>
+          </div>
+        </article>
+        
+        <article class="card guide-card" data-category="seafishing">
+          <div class="card-image">🌊</div>
+          <div class="card-content">
+            <span class="card-tag">海钓专栏</span>
+            <h3>Squid钓鱼完全指南</h3>
+            <p>Southern Calamari是维州最受欢迎的目标鱼种之一，本文详解鱿鱼钓法、装备选择和最佳季节...</p>
+            <div class="card-meta">
+              <span>👁 1,567 阅读</span>
+              <span>❤️ 203 收藏</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>👤 SquidMaster</span>
+            <button class="btn btn-primary btn-small" onclick="showGuideDetail('squid')">阅读全文</button>
+          </div>
+        </article>
+        
+        <article class="card guide-card" data-category="spots">
+          <div class="card-image">📍</div>
+          <div class="card-content">
+            <span class="card-tag">钓点推荐</span>
+            <h3>Western Port Bay深度游</h3>
+            <p>维州第二大渔港，Gummy Shark和Snapper的天堂，详解最佳钓点和潮汐选择技巧...</p>
+            <div class="card-meta">
+              <span>👁 3,210 阅读</span>
+              <span>❤️ 425 收藏</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>👤 WPB钓鱼人</span>
+            <button class="btn btn-primary btn-small" onclick="showGuideDetail('westernport')">阅读全文</button>
+          </div>
+        </article>
+        
+        <article class="card guide-card" data-category="freshwater">
+          <div class="card-image">🐠</div>
+          <div class="card-content">
+            <span class="card-tag">淡水钓</span>
+            <h3>Yarra River Trout钓法</h3>
+            <p>在墨尔本市中心就能钓到Trout！详解Yarra River的钓点分布、季节规律和合法钓法...</p>
+            <div class="card-meta">
+              <span>👁 2,876 阅读</span>
+              <span>❤️ 312 收藏</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>👤 TroutHunter</span>
+            <button class="btn btn-primary btn-small" onclick="showGuideDetail('yarra')">阅读全文</button>
+          </div>
+        </article>
+        
+        <article class="card guide-card" data-category="beginner">
+          <div class="card-image">📖</div>
+          <div class="card-content">
+            <span class="card-tag">季节指南</span>
+            <h3>维州秋季钓鱼日历</h3>
+            <p>3-5月是维州钓鱼的黄金季节，本文详解每个月的最佳目标鱼种和推荐钓点...</p>
+            <div class="card-meta">
+              <span>👁 5,432 阅读</span>
+              <span>❤️ 567 收藏</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>👤 墨尔本渔人</span>
+            <button class="btn btn-primary btn-small" onclick="showGuideDetail('autumn')">阅读全文</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 攻略详情弹窗 -->
+  <div id="guideModal" class="modal" style="display: none;">
+    <div class="guide-detail" style="max-width: 800px; margin: 0 auto; position: relative;">
+      <button onclick="closeGuideModal()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">✕</button>
+      <div id="guideContent"></div>
+    </div>
+  </div>
+
+  <!-- 评论区 -->
+  <section class="section" style="background: var(--bg-white);">
+    <div class="container">
+      <div class="comments-section">
+        <h3 style="margin-bottom: 25px;">💬 攻略讨论区</h3>
+        <div class="comment-form">
+          <form>
+            <textarea placeholder="分享你的墨尔本钓鱼经历，或向本地钓友提问..."></textarea>
+            <button type="submit" class="btn btn-primary" style="margin-top: 15px;">发表评论</button>
+          </form>
+        </div>
+        <div class="comment-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>🎣 渔乐圈 - 墨尔本</h3>
+          <p>专注于服务墨尔本华人钓鱼爱好者的社区平台。</p>
+        </div>
+        <div class="footer-links">
+          <h4>快速链接</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="guides.html">钓鱼攻略</a></li>
+            <li><a href="events.html">活动报名</a></li>
+            <li><a href="gear.html">装备推荐</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>帮助中心</h4>
+          <ul>
+            <li><a href="#">新手指南</a></li>
+            <li><a href="#">常见问题</a></li>
+            <li><a href="#">联系我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>关注我们</h4>
+          <ul>
+            <li><a href="#">微信公众号</a></li>
+            <li><a href="#">抖音号</a></li>
+            <li><a href="#">B站账号</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 渔乐圈 - 钓鱼爱好者活动平台. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 分类筛选
+    document.querySelectorAll('.category-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        const category = this.dataset.category;
+        const guides = document.querySelectorAll('.guide-card');
+        
+        guides.forEach(guide => {
+          if (category === 'all' || guide.dataset.category === category) {
+            guide.style.display = 'block';
+          } else {
+            guide.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // 攻略详情内容
+    const guideDetails = {
+      license: `
+        <h1>📋 维州钓鱼许可证申请指南</h1>
+        <div class="guide-meta">
+          <span>👤 AussieAngler</span>
+          <span>📅 2024-03-15</span>
+          <span>👁 1,245 阅读</span>
+          <span>❤️ 289 收藏</span>
+        </div>
+        <div class="guide-content">
+          <p>在维多利亚州（Victoria），所有18岁至70岁的钓鱼者都必须持有有效的钓鱼许可证（Fishing Licence）。本文详细介绍申请流程和注意事项。</p>
+          
+          <h2>一、许可证类型</h2>
+          <p>维州提供多种钓鱼许可证选择：</p>
+          <ul>
+            <li><strong>短期许可（2天）：</strong>$10，适合偶尔钓鱼的游客</li>
+            <li><strong>短期许可（28天）：</strong>$20，适合短期访问的钓友</li>
+            <li><strong>年度许可：</strong>$37.2（2024年价格），适合常驻居民</li>
+            <li><strong>组合许可（钓鱼+捕蟹+虾）：</strong>$55.5，一站式解决方案</li>
+          </ul>
+          
+          <div class="tip-box">
+            <strong>💡 省钱小贴士</strong><br>
+            如果你计划一年内钓鱼超过3次，购买年度许可($37.2)比购买3个28天许可($60)更划算！
+          </div>
+          
+          <h2>二、在线申请步骤</h2>
+          <ol>
+            <li>访问维州渔业管理局官网：<a href="https://vfa.vic.gov.au" target="_blank">vfa.vic.gov.au</a></li>
+            <li>点击"Buy a fishing licence"</li>
+            <li>选择许可证类型和有效期</li>
+            <li>填写个人信息（姓名、地址、联系方式）</li>
+            <li>在线支付（支持信用卡/借记卡）</li>
+            <li>保存电子许可证（可打印或保存在手机）</li>
+          </ol>
+          
+          <h2>三、重要法规须知</h2>
+          <ul>
+            <li><strong>尺寸限制：</strong>不同鱼种有最小保留尺寸，如Snapper 28cm</li>
+            <li><strong>数量限制：</strong>每人每天每种鱼有数量限制</li>
+            <li><strong>禁用鱼饵：</strong>禁止使用活鲤鱼作为鱼饵</li>
+            <li><strong>禁渔期：</strong>某些区域有特定禁渔期</li>
+          </ul>
+          
+          <div class="warning-box">
+            <strong>⚠️ 重要提醒</strong><br>
+            未持许可证钓鱼最高可被罚款$200以上！执法人员会随机检查，请务必随身携带许可证（电子版即可）。
+          </div>
+          
+          <h2>四、免费钓鱼日</h2>
+          <p>维州每年会举办数次"免费钓鱼日"（Free Fishing Days），当天无需许可证即可钓鱼。关注VFA官网获取最新信息！</p>
+        </div>
+      `,
+      portphillip: `
+        <h1>🌊 Port Phillip Bay钓鱼全攻略</h1>
+        <div class="guide-meta">
+          <span>👤 湾区钓手</span>
+          <span>📅 2024-03-10</span>
+          <span>👁 892 阅读</span>
+          <span>❤️ 156 收藏</span>
+        </div>
+        <div class="guide-content">
+          <p>Port Phillip Bay是墨尔本最受欢迎的海钓胜地，距离市中心仅30分钟车程。这里有丰富的鱼种，包括Snapper、Flathead、Squid等。</p>
+          
+          <h2>一、最佳钓点推荐</h2>
+          
+          <h3>1. St Kilda Pier</h3>
+          <p>最适合新手的钓点，交通方便，无需船只。主要目标：Squid、Snapper、Flathead。最佳时间：傍晚和夜间。</p>
+          
+          <h3>2. Queenscliff</h3>
+          <p>Port Phillip Bay的入口，水流湍急，鱼类资源丰富。主要目标：Snapper、King George Whiting。建议乘船前往。</p>
+          
+          <h3>3. Frankston Pier</h3>
+          <p>长约500米的长堤，适合岸钓。主要目标：Snapper、Squid、Garfish。停车方便。</p>
+          
+          <div class="tip-box">
+            <strong>💡 Snapper季节</strong><br>
+            Port Phillip Bay的Snapper季节是10月至次年5月，其中3-5月的秋季是黄金期！
+          </div>
+          
+          <h2>二、目标鱼种</h2>
+          <ul>
+            <li><strong>Pinkie Snapper（小鲷鱼）：</strong>全年可钓，尺寸20-40cm</li>
+            <li><strong>Snapper（鲷鱼）：</strong>最佳季节10月-次年5月，尺寸可达5kg+</li>
+            <li><strong>Southern Calamari（鱿鱼）：</strong>全年可钓，最佳秋季</li>
+            <li><strong>Flathead（平头鱼）：</strong>全年可钓， sandy海底区域较多</li>
+            <li><strong>King George Whiting：</strong>全年可钓，冬季最佳</li>
+          </ul>
+          
+          <h2>三、装备建议</h2>
+          <ul>
+            <li><strong>鱼竿：</strong>2.1-2.4米路亚竿或轻型船钓竿</li>
+            <li><strong>鱼轮：</strong>2500-4000型纺车轮</li>
+            <li><strong>鱼线：</strong>PE 1-1.5号线 + 10-15lb前导线</li>
+            <li><strong>鱼钩：</strong>根据目标鱼选择合适尺寸</li>
+          </ul>
+          
+          <div class="warning-box">
+            <strong>⚠️ 安全提醒</strong><br>
+            海上天气变化快，出海前请查看天气预报。夜间钓鱼请穿救生衣，携带照明设备。建议结伴而行。
+          </div>
+        </div>
+      `,
+            <li>观察其他钓友上鱼位置</li>
+          </ul>
+        </div>
+      `,
+      squid: `
+        <h1>🦑 Squid钓鱼完全指南</h1>
+        <div class="guide-meta">
+          <span>👤 SquidMaster</span>
+          <span>📅 2024-03-08</span>
+          <span>👁 756 阅读</span>
+          <span>❤️ 134 收藏</span>
+        </div>
+        <div class="guide-content">
+          <p>Southern Calamari（南方鱿鱼）是维州最受欢迎的目标鱼种之一，不仅钓鱼过程有趣，而且味道鲜美！本文详细介绍鱿鱼钓法。</p>
+          
+          <h2>一、最佳时间和地点</h2>
+          <p>鱿鱼全年可钓，但秋季（3-5月）是黄金季节。推荐钓点：</p>
+          <ul>
+            <li><strong>St Kilda Pier：</strong>最容易到达，适合新手</li>
+            <li><strong>Frankston Pier：</strong>鱿鱼数量多</li>
+            <li><strong>Port Welshpool：</strong>需要开车前往，但收获更好</li>
+            <li><strong>Queenscliff：</strong>大鱿鱼较多</li>
+          </ul>
+          
+          <div class="tip-box">
+            <strong>💡 最佳时间</strong><br>
+            黄昏到天黑后的2小时是鱿鱼最活跃的时间！清晨也不错。满月期间鱿鱼活动减少。
+          </div>
+          
+          <h2>二、装备选择</h2>
+          <ul>
+            <li><strong>鱼竿：</strong>轻型路亚竿 1.8-2.4米，调性UL-L</li>
+            <li><strong>鱼轮：</strong>1000-2500型纺车轮</li>
+            <li><strong>鱼线：</strong>PE 0.6-0.8号 + 8-12lb碳素前导线</li>
+            <li><strong>鱿鱼钩：</strong> size 2.5-3.0号，粉色或橙色效果好</li>
+          </ul>
+          
+          <h2>三、钓法技巧</h2>
+          <ol>
+            <li>将鱿鱼钩抛投到目标区域</li>
+            <li>等待钩子沉底（约5-10秒）</li>
+            <li>缓慢收线，每隔几秒轻轻抽动竿尖</li>
+            <li>感觉有重量时，继续缓慢收线不要停顿</li>
+            <li> squid靠近时保持收线速度，它会抱紧钩子</li>
+          </ol>
+          
+          <div class="warning-box">
+            <strong>⚠️ 注意事项</strong><br>
+            鱿鱼会喷墨！准备好装鱼的桶或网兜，避免墨汁弄脏衣服。钓到的鱿鱼最好立即处理或放入冰水中保鲜。
+          </div>
+        </div>
+      `,
+      westernport: `
+        <h1>📍 Western Port Bay深度游</h1>
+        <div class="guide-meta">
+          <span>👤 WPB钓鱼人</span>
+          <span>📅 2024-03-05</span>
+          <span>👁 678 阅读</span>
+          <span>❤️ 125 收藏</span>
+        </div>
+        <div class="guide-content">
+          <p>Western Port Bay是维州第二大渔港，位于墨尔本东南约80公里。这里以Gummy Shark和Snapper闻名，是进阶钓友的必去之地。</p>
+          
+          <h2>一、区域介绍</h2>
+          <p>Western Port Bay分为几个主要区域：</p>
+          <ul>
+            <li><strong>Western Entrance：</strong>连接Bass Strait，洋流强，大鱼多</li>
+            <li><strong>Phillip Island周边：</strong>Snapper聚集地，需要船钓</li>
+            <li><strong>Stony Point：</strong>可以岸钓，有码头和栈桥</li>
+            <li><strong>Warneet：</strong>船钓出发点，有船坡道</li>
+          </ul>
+          
+          <h2>二、目标鱼种</h2>
+          <ul>
+            <li><strong>Gummy Shark：</strong>Western Port的特色，全年可钓，尺寸可达20kg+</li>
+            <li><strong>Snapper：</strong>数量多，最佳季节10月-次年5月</li>
+            <li><strong>Elephant Fish：</strong>独特的软骨鱼，肉质鲜美</li>
+            <li><strong>Whiting：</strong>数量多，适合新手</li>
+          </ul>
+          
+          <h2>三、潮汐选择</h2>
+          <p>Western Port潮汐变化大，正确选择潮汐至关重要：</p>
+          <ul>
+            <li><strong>涨潮：</strong>鱼类进入浅水区觅食</li>
+            <li><strong>平潮（满潮/干潮）：</strong>咬口减少</li>
+            <li><strong>推荐：</strong>涨潮前后2小时是最佳时间</li>
+          </ul>
+          
+          <div class="tip-box">
+            <strong>💡 Gummy Shark技巧</strong><br>
+            使用新鲜鱼块做饵，钓底，潮水流动时效果最佳。Gummy Shark牙齿锋利，请准备长柄取钩器！
+          </div>
+          
+          <div class="warning-box">
+            <strong>⚠️ 安全须知</strong><br>
+            Western Port天气变化快，风力强时浪大，新手建议在平静天气前往。必须穿救生衣，携带VHF无线电。
+          </div>
+        </div>
+      `,
+      yarra: `
+        <h1>🐟 Yarra River Trout钓法</h1>
+        <div class="guide-meta">
+          <span>👤 TroutHunter</span>
+          <span>📅 2024-03-01</span>
+          <span>👁 567 阅读</span>
+          <span>❤️ 98 收藏</span>
+        </div>
+        <div class="guide-content">
+          <p>Yarra River贯穿墨尔本市中心，是城市钓鱼的绝佳选择。这里生活着Rainbow Trout和Brown Trout，让你在市中心就能体验钓鳟鱼的乐趣。</p>
+          
+          <h2>一、区域介绍</h2>
+          <p>Yarra River不同河段有不同特点：</p>
+          <ul>
+            <li><strong>Warrandyte以上：</strong>水质好，鱼大，需要开车前往</li>
+            <li><strong>Templestowe：</strong>有步道，适合步行钓鱼</li>
+            <li><strong>Ivanhoe以下：</strong>靠近市区，但鱼相对较少</li>
+          </ul>
+          
+          <h2>二、许可证要求</h2>
+          <p><strong>特别注意：</strong>在Yarra River钓Trout需要额外购买Trout Fishing Permit（$10/年），普通钓鱼许可证不足以覆盖Trout fishing！</p>
+          
+          <h2>三、钓法技巧</h2>
+          <ul>
+            <li><strong>拟饵钓法：</strong>使用小型旋转亮片（spinner）或米诺（minnow）</li>
+            <li><strong>飞蝇钓法：</strong>技术难度高但效果最好</li>
+            <li><strong>活饵钓法：</strong>使用蛆或小鱼（需确认当地法规）</li>
+          </ul>
+          
+          <div class="tip-box">
+            <strong>💡 最佳时间</strong><br>
+            Trout Stocking后的2周内是最佳时间！维州政府每年在Yarra River投放大量Trout，关注VFA官网获取投放时间表。
+          </div>
+          
+          <h2>四、装备建议</h2>
+          <ul>
+            <li><strong>鱼竿：</strong>轻型路亚竿 1.8-2.1米</li>
+            <li><strong>鱼轮：</strong>1000-2000型纺车轮</li>
+            <li><strong>鱼线：</strong>4-6lb尼龙线或氟碳线</li>
+            <li><strong>拟饵：</strong>size 0-2的旋转亮片</li>
+          </ul>
+          
+          <div class="warning-box">
+            <strong>⚠️ 法规提醒</strong><n>
+            Yarra River有特殊的尺寸和数量限制。Trout必须大于30cm才能带走，每人每天限5条。请仔细阅读当地法规！
+          </div>
+        </div>
+      `,
+      autumn: `
+        <h1>🍂 维州秋季钓鱼日历</h1>
+        <div class="guide-meta">
+          <span>👤 墨尔本渔人</span>
+          <span>📅 2024-02-28</span>
+          <span>👁 823 阅读</span>
+          <span>❤️ 167 收藏</span>
+        </div>
+        <div class="guide-content">
+          <p>3月至5月是维多利亚州钓鱼的黄金季节！气温适宜，多种鱼类活跃。本文详解每个月的最佳目标鱼种和推荐钓点。</p>
+          
+          <h2>🗓️ 三月（March）</h2>
+          <p><strong>最佳目标：</strong>Squid（鱿鱼）</p>
+          <p>三月是鱿鱼季节的开始，水温开始下降，鱿鱼从深水区向近岸移动。</p>
+          <ul>
+            <li><strong>推荐钓点：</strong>St Kilda Pier, Frankston Pier</li>
+            <li><strong>最佳时间：</strong>黄昏到夜间</li>
+            <li><strong>技巧：</strong>使用size 2.5-3.0鱿鱼钩，粉色或橙色效果好</li>
+          </ul>
+          
+          <h2>🗓️ 四月（April）</h2>
+          <p><strong>最佳目标：</strong>Snapper（鲷鱼）</p>
+          <p>四月是Snapper的黄金季节，它们在Port Phillip Bay聚集准备产卵。</p>
+          <ul>
+            <li><strong>推荐钓点：</strong>Port Phillip Bay各码头，Queenscliff</li>
+            <li><strong>最佳时间：</strong>日出和日落前后</li>
+            <li><strong>技巧：</strong>使用pilchard或squid做饵，钓底</li>
+          </ul>
+          
+          <div class="tip-box">
+            <strong>💡 四月Snapper比赛</strong><br>
+            四月是各大Snapper钓鱼比赛的时间！关注渔乐圈活动页面，参加我们的Autumn Snapper Competition。
+          </div>
+          
+          <h2>🗓️ 五月（May）</h2>
+          <p><strong>最佳目标：</strong>Gummy Shark & Flathead</p>
+          <p>五月水温继续下降，Snapper开始减少，但Gummy Shark和Flathead仍然活跃。</p>
+          <ul>
+            <li><strong>推荐钓点：</strong>Western Port Bay, St Leonards</li>
+            <li><strong>最佳时间：</strong>全天都可，涨潮时效果最佳</li>
+            <li><strong>技巧：</strong>使用新鲜鱼块，钓底</li>
+          </ul>
+          
+          <h2>秋季钓鱼小贴士</h2>
+          <ul>
+            <li><strong>天气变化快：</strong>秋季墨尔本天气多变，出门请带外套和雨具</li>
+            <li><strong>日落时间早：</strong>4月底日落约5:30pm，请合理安排时间</li>
+            <li><strong>鱼类觅食积极：</strong>冬季前鱼类需要储备能量，咬口积极</li>
+          </ul>
+          
+          <div class="warning-box">
+            <strong>⚠️ 注意禁渔期</strong><br>
+            某些鱼种有特定的禁渔期，如Snapper在部分区域有 spawning closure。请在VFA官网查看最新规定。
+          </div>
+        </div>
+      `
+    };
+    
+    function showGuideDetail(guideId) {
+      const modal = document.getElementById('guideModal');
+      const content = document.getElementById('guideContent');
+      content.innerHTML = guideDetails[guideId] || '<p>攻略内容加载中...</p>';
+      modal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    function closeGuideModal() {
+      document.getElementById('guideModal').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    
+    // 点击模态框外部关闭
+    document.getElementById('guideModal')?.addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeGuideModal();
+      }
+    });
+  </script>
+</body>
+</html>

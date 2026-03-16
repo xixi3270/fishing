@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>装备推荐 - 渔乐圈</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gear-hero {
+      background: linear-gradient(rgba(249, 168, 212, 0.95), rgba(244, 114, 182, 0.98));
+    }
+    
+    .gear-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .gear-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .gear-image {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, #fbcfe8 0%, #f9a8d4 100%);
+    }
+    
+    .price {
+      font-size: 1.5rem;
+      color: var(--secondary-color);
+      font-weight: bold;
+    }
+    
+    .original-price {
+      text-decoration: line-through;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-left: 8px;
+    }
+    
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #f59e0b;
+    }
+    
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    
+    .spec-tag {
+      background: var(--bg-light);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--text-medium);
+    }
+    
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .comparison-table th {
+      background: var(--bg-light);
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    
+    .comparison-table tr:hover {
+      background: var(--bg-light);
+    }
+    
+    .recommend-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .category-section {
+      margin-bottom: 60px;
+    }
+    
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    
+    .category-header h3 {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .guide-banner {
+      background: linear-gradient(135deg, #f9a8d4 0%, #f472b6 100%);
+      color: white;
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      margin: 40px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    
+    .guide-banner h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .new-arrival {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #ef4444;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    
+    .card-image-wrapper {
+      position: relative;
+    }
+    
+    .hot-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #f59e0b;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🎣</span>
+        <span>渔乐圈</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="guides.html">钓鱼攻略</a></li>
+        <li><a href="events.html">活动报名</a></li>
+        <li><a href="gear.html" class="active">装备推荐</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-primary btn-small">登录 / 注册</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <section class="hero gear-hero">
+    <div class="container">
+      <h1>专业装备推荐</h1>
+      <p>精选优质钓具，专业测评，助你选购最适合的装备</p>
+    </div>
+  </section>
+
+  <!-- 筛选栏 -->
+  <section class="section" style="padding-bottom: 0;">
+    <div class="container">
+      <div class="filter-bar">
+        <select id="categoryFilter">
+          <option value="all">全部分类</option>
+          <option value="rod">鱼竿</option>
+          <option value="reel">渔轮</option>
+          <option value="line">钓线</option>
+          <option value="hook">鱼钩</option>
+          <option value="bait">饵料</option>
+          <option value="accessory">配件</option>
+        </select>
+        <select id="priceFilter">
+          <option value="all">全部价格</option>
+          <option value="low">$200以下</option>
+          <option value="mid">$200-500</option>
+          <option value="high">$500以上</option>
+        </select>
+        <select>
+          <option value="all">全部品牌</option>
+          <option value="guangwei">光威</option>
+          <option value="daiwa">达亿瓦</option>
+          <option value="shimano">禧玛诺</option>
+          <option value="diaoqan">钓鱼王</option>
+        </select>
+        <input type="search" placeholder="搜索装备...">
+      </div>
+    </div>
+  </section>
+
+  <!-- 装备分类展示 -->
+  <section class="section">
+    <div class="container">
+      <!-- 鱼竿推荐 -->
+      <div class="category-section">
+        <div class="category-header">
+          <h3>🏑 热门鱼竿</h3>
+          <a href="#" class="btn btn-outline btn-small">查看更多</a>
+        </div>
+        <div class="card-grid">
+          <article class="card gear-card" data-category="rod" data-price="399">
+            <div class="card-image-wrapper">
+              <div class="gear-image">🏑</div>
+              <span class="hot-badge">HOT</span>
+            </div>
+            <div class="card-content">
+              <span class="card-tag">手竿</span>
+              <h3>碳纤维超轻手竿 4.5米</h3>
+              <div class="specs">
+                <span class="spec-tag">28调</span>
+                <span class="spec-tag">4.5米</span>
+                <span class="spec-tag">98g</span>
+              </div>
+              <p>日本进口碳布，超轻超硬，手感极佳，适合淡水垂钓鲫鱼鲤鱼</p>
+              <div class="rating">
+                <span>⭐⭐⭐⭐⭐</span>
+                <span>4.9分</span>
+                <span style="color: var(--text-light);">(286评价)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="price">$399</span>
+                <span class="original-price">$599</span>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-small" onclick="addToFavorites('碳纤维超轻手竿')">❤️</button>
+                <button class="btn btn-primary btn-small">查看详情</button>
+              </div>
+            </div>
+          </article>
+          
+          <article class="card gear-card" data-category="rod" data-price="688">
+            <div class="card-image-wrapper">
+              <div class="gear-image">🎣</div>
+              <span class="new-arrival">新品</span>
+            </div>
+            <div class="card-content">
+              <span class="card-tag">矶竿</span>
+              <h3>专业矶钓竿 5.4米</h3>
+              <div class="specs">
+                <span class="spec-tag">3号</span>
+                <span class="spec-tag">5.4米</span>
+                <span class="spec-tag">富士导环</span>
+              </div>
+              <p>海钓专用，高强度碳素，配备富士导环，远投性能优异</p>
+              <div class="rating">
+                <span>⭐⭐⭐⭐⭐</span>
+                <span>4.8分</span>
+                <span style="color: var(--text-light);">(156评价)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="price">$688</span>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-small" onclick="addToFavorites('专业矶钓竿')">❤️</button>
+                <button class="btn btn-primary btn-small">查看详情</button>
+              </div>
+            </div>
+          </article>
+          
+          <article class="card gear-card" data-category="rod" data-price="158">
+            <div class="card-image-wrapper">
+              <div class="gear-image">🏹</div>
+            </div>
+            <div class="card-content">
+              <span class="card-tag">路亚竿</span>
+              <h3>入门路亚竿套装 2.1米</h3>
+              <div class="specs">
+                <span class="spec-tag">M调</span>
+                <span class="spec-tag">2.1米</span>
+                <span class="spec-tag">直柄</span>
+              </div>
+              <p>新手首选，性价比高，适合淡水路亚，配纺车轮</p>
+              <div class="rating">
+                <span>⭐⭐⭐⭐</span>
+                <span>4.6分</span>
+                <span style="color: var(--text-light);">(892评价)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="price">$158</span>
+                <span class="original-price">$198</span>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-small" onclick="addToFavorites('入门路亚竿套装')">❤️</button>
+                <button class="btn btn-primary btn-small">查看详情</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 渔轮推荐 -->
+      <div class="category-section">
+        <div class="category-header">
+          <h3>⚙️ 精选渔轮</h3>
+          <a href="#" class="btn btn-outline btn-small">查看更多</a>
+        </div>
+        <div class="card-grid">
+          <article class="card gear-card" data-category="reel" data-price="258">
+            <div class="gear-image">⚙️</div>
+            <div class="card-content">
+              <span class="card-tag">纺车轮</span>
+              <h3>全金属纺车轮 2000型</h3>
+              <div class="specs">
+                <span class="spec-tag">2000型</span>
+                <span class="spec-tag">5.2:1</span>
+                <span class="spec-tag">7+1轴承</span>
+              </div>
+              <p>精密齿轮设计，出线顺滑，海水淡水通用，性价比之王</p>
+              <div class="rating">
+                <span>⭐⭐⭐⭐⭐</span>
+                <span>4.8分</span>
+                <span style="color: var(--text-light);">(412评价)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="price">$258</span>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-small" onclick="addToFavorites('全金属纺车轮')">❤️</button>
+                <button class="btn btn-primary btn-small">查看详情</button>
+              </div>
+            </div>
+          </article>
+          
+          <article class="card gear-card" data-category="reel" data-price="899">
+            <div class="card-image-wrapper">
+              <div class="gear-image">🔧</div>
+              <span class="recommend-badge">编辑推荐</span>
+            </div>
+            <div class="card-content">
+              <span class="card-tag">水滴轮</span>
+              <h3>防炸线水滴轮 7.2:1高速比</h3>
+              <div class="specs">
+                <span class="spec-tag">7.2:1</span>
+                <span class="spec-tag">11+1轴承</span>
+                <span class="spec-tag">磁力刹车</span>
+              </div>
+              <p>专业路亚水滴轮，防炸线设计，远投精准，手感轻盈</p>
+              <div class="rating">
+                <span>⭐⭐⭐⭐⭐</span>
+                <span>4.9分</span>
+                <span style="color: var(--text-light);">(267评价)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="price">$899</span>
+                <span class="original-price">$1299</span>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-small" onclick="addToFavorites('防炸线水滴轮')">❤️</button>
+                <button class="btn btn-primary btn-small">查看详情</button>
+              </div>
+            </div>
+          </article>
+          
+          <article class="card gear-card" data-category="reel" data-price="128">
+            <div class="gear-image">⚙️</div>
+            <div class="card-content">
+              <span class="card-tag">纺车轮</span>
+              <h3>入门纺车轮 3000型</h3>
+              <div class="specs">
+                <span class="spec-tag">3000型</span>
+                <span class="spec-tag">5.1:1</span>
+                <span class="spec-tag">5+1轴承</span>
+              </div>
+              <p>经济实用，适合新手入门，顺滑度好，经久耐用</p>
+              <div class="rating">
+                <span>⭐⭐⭐⭐</span>
+                <span>4.5分</span>
+                <span style="color: var(--text-light);">(623评价)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="price">$128</span>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-small" onclick="addToFavorites('入门纺车轮')">❤️</button>
+                <button class="btn btn-primary btn-small">查看详情</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 饵料推荐 -->
+      <div class="category-section">
+        <div class="category-header">
+          <h3>🪱 饵料精选</h3>
+          <a href="#" class="btn btn-outline btn-small">查看更多</a>
+        </div>
+        <div class="card-grid">
+          <article class="card gear-card" data-category="bait" data-price="89">
+            <div class="gear-image">🪱</div>
+            <div class="card-content">
+              <span class="card-tag">饵料</span>
+              <h3>全能腥香饵料套装</h3>
+              <div class="specs">
+                <span class="spec-tag">鲫鱼</span>
+                <span class="spec-tag">鲤鱼</span>
+                <span class="spec-tag">通用</span>
+              </div>
+              <p>鲫鱼鲤鱼通用，诱鱼效果极佳，老手新手都适合，含3包不同味型</p>
+              <div class="rating">
+                <span>⭐⭐⭐⭐⭐</span>
+                <span>4.7分</span>
+                <span style="color: var(--text-light);">(892评价)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="price">$89</span>
+                <span class="original-price">$128</span>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-small" onclick="addToFavorites('全能腥香饵料套装')">❤️</button>
+                <button class="btn btn-primary btn-small">查看详情</button>
+              </div>
+            </div>
+          </article>
+          
+          <article class="card gear-card" data-category="bait" data-price="45">
+            <div class="gear-image">🦐</div>
+            <div class="card-content">
+              <span class="card-tag">窝料</span>
+              <h3>酒米打窝料 5斤装</h3>
+              <div class="specs">
+                <span class="spec-tag">留鱼久</span>
+                <span class="spec-tag">诱鱼快</span>
+                <span class="spec-tag">鲫鱼最爱</span>
+              </div>
+              <p>秘制配方，穿透力强，留鱼时间长，打窝效果极佳</p>
+              <div class="rating">
+                <span>⭐⭐⭐⭐⭐</span>
+                <span>4.8分</span>
+                <span style="color: var(--text-light);">(1456评价)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="price">$45</span>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-small" onclick="addToFavorites('酒米打窝料')">❤️</button>
+                <button class="btn btn-primary btn-small">查看详情</button>
+              </div>
+            </div>
+          </article>
+          
+          <article class="card gear-card" data-category="bait" data-price="29">
+            <div class="gear-image">🐛</div>
+            <div class="card-content">
+              <span class="card-tag">活饵</span>
+              <h3>红虫保鲜盒装</h3>
+              <div class="specs">
+                <span class="spec-tag">大号</span>
+                <span class="spec-tag">新鲜</span>
+                <span class="spec-tag">保鲜装</span>
+              </div>
+              <p>活体红虫，保鲜盒装，到货保证鲜活，冬钓鲫鱼最佳饵料</p>
+              <div class="rating">
+                <span>⭐⭐⭐⭐</span>
+                <span>4.6分</span>
+                <span style="color: var(--text-light);">(756评价)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="price">$29</span>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-small" onclick="addToFavorites('红虫保鲜盒装')">❤️</button>
+                <button class="btn btn-primary btn-small">查看详情</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 装备对比表格 -->
+      <div class="category-section" style="background: var(--bg-white); padding: 40px; border-radius: var(--radius-lg);">
+        <h3 style="margin-bottom: 20px;">📊 热门鱼竿对比</h3>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>产品名称</th>
+              <th>长度</th>
+              <th>调性</th>
+              <th>重量</th>
+              <th>价格</th>
+              <th>适合鱼种</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>碳纤维超轻手竿</strong></td>
+              <td>4.5米</td>
+              <td>28调</td>
+              <td>98g</td>
+              <td style="color: var(--secondary-color); font-weight: bold;">$399</td>
+              <td>鲫鱼、鲤鱼</td>
+            </tr>
+            <tr>
+              <td><strong>专业矶钓竿</strong></td>
+              <td>5.4米</td>
+              <td>3号</td>
+              <td>185g</td>
+              <td style="color: var(--secondary-color); font-weight: bold;">$688</td>
+              <td>海鱼、大鱼</td>
+            </tr>
+            <tr>
+              <td><strong>入门路亚竿套装</strong></td>
+              <td>2.1米</td>
+              <td>M调</td>
+              <td>120g</td>
+              <td style="color: var(--secondary-color); font-weight: bold;">$158</td>
+              <td>鲈鱼、翘嘴</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 选购指南 -->
+      <div class="guide-banner">
+        <div>
+          <h3>🎓 新手装备选购指南</h3>
+          <p>不知道如何选择合适的装备？查看我们的详细选购指南，帮你避开选购陷阱</p>
+        </div>
+        <a href="guides.html" class="btn btn-secondary btn-large">查看指南</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>🎣 渔乐圈 - 墨尔本</h3>
+          <p>专注于服务墨尔本华人钓鱼爱好者的社区平台。</p>
+        </div>
+        <div class="footer-links">
+          <h4>快速链接</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="guides.html">钓鱼攻略</a></li>
+            <li><a href="events.html">活动报名</a></li>
+            <li><a href="gear.html">装备推荐</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>帮助中心</h4>
+          <ul>
+            <li><a href="#">新手指南</a></li>
+            <li><a href="#">常见问题</a></li>
+            <li><a href="#">联系我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>关注我们</h4>
+          <ul>
+            <li><a href="#">微信公众号</a></li>
+            <li><a href="#">抖音号</a></li>
+            <li><a href="#">B站账号</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 渔乐圈 - 钓鱼爱好者活动平台. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
